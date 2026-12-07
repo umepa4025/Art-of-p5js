@@ -379,16 +379,10 @@ def lay_type(img, s):
     return img
 
 
-# ---------------------------------------------------------------- main
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--size", type=int, default=2048)
-    ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "asanagi.png"))
-    args = ap.parse_args()
-
-    N = args.size
+# ---------------------------------------------------------------- scene
+def render_scene(N, rng):
+    """The dawn beach in linear light (before any film or print process)."""
     s = N / 2048.0
-    rng = np.random.default_rng(SEED)
     H = W = N
     hy = 900 * s
 
@@ -401,9 +395,21 @@ def main():
     coast = mask_from_path(far_coast_path(rng, W, hy, s), W, H)
     img = img * (1 - coast[..., None] * 0.85) + srgb_to_lin((70, 62, 92)) * coast[..., None] * 0.85
     pier = mask_from_path(tetrapod_path(rng, W, hy, s), W, H)
-    # faint rim of sky light along the block tops
-    rim = np.clip(pier - gaussian_filter(pier, 3 * s), 0, 1) * 0.0
-    img = img * (1 - pier[..., None]) + srgb_to_lin((22, 18, 26)) * pier[..., None] + rim[..., None]
+    img = img * (1 - pier[..., None]) + srgb_to_lin((22, 18, 26)) * pier[..., None]
+    return img.astype(np.float32)
+
+
+# ---------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--size", type=int, default=2048)
+    ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "asanagi.png"))
+    args = ap.parse_args()
+
+    N = args.size
+    s = N / 2048.0
+    rng = np.random.default_rng(SEED)
+    img = render_scene(N, rng)
 
     out = film_finish(img.astype(np.float32), rng, s)
     out = lay_type(out, s)

@@ -1,10 +1,10 @@
-"""夕凪 (Yūnagi) — a 1990s indie album sleeve rendered from scratch in Python.
+"""朝凪 (Asanagi) — a 1990s indie album sleeve rendered from scratch in Python.
 
 写真は一枚も使わず、空・防波堤・海・砂浜を数式とベクター図形だけで組み立て、
 最後に 90 年代のフィルム写真（ハレーション・粒子・S 字トーン）として仕上げる。
 
 Usage:
-    python3 make_album_cover.py            # -> yunagi.png (2048 x 2048)
+    python3 make_album_cover.py            # -> asanagi.png (2048 x 2048)
     python3 make_album_cover.py --size 1024
 """
 
@@ -213,7 +213,7 @@ def render_sea(H, W, hy, sky, rng, s):
     # Fresnel: grazing angles (near the horizon) mirror the sky.
     fres = 0.06 + 0.6 * np.exp(-below / (55 * s))
     sea = body * (1 - fres[..., None]) + refl * fres[..., None]
-    # Facets tilted toward the bright western sky flash silver-lavender.
+    # Facets tilted toward the bright dawn sky flash silver-lavender.
     glint = smoothstep(0.45, 1.7, slope) * (0.55 + 0.45 * fade) * (1 - 0.35 * depth_t)
     shade = smoothstep(-0.2, -1.6, slope) * 0.45
     glint_col = srgb_to_lin((218, 220, 234))
@@ -354,7 +354,7 @@ def lay_type(img, s):
     H, W, _ = img.shape
     m = 120 * s
     paths = []
-    title = text_path(FONT_TITLE, "yūnagi", 118 * s, m, H - m - 70 * s, tracking=0.02)
+    title = text_path(FONT_TITLE, "asanagi", 118 * s, m, H - m - 70 * s, tracking=0.02)
     # align on tight ink bounds (the left stem of "y" to the margin)
     b = title.computeTightBounds()
     title.offset(m - b.left(), 0)
@@ -383,7 +383,7 @@ def lay_type(img, s):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--size", type=int, default=2048)
-    ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "yunagi.png"))
+    ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "asanagi.png"))
     args = ap.parse_args()
 
     N = args.size

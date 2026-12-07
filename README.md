@@ -57,18 +57,18 @@ OS の「視差効果を減らす（動きを減らす）」設定がオンの�
 | `sketch.js` | p5.js のスケッチ（作品のすべての動き） |
 | `style.css` | 題名の札とボタンの見た目 |
 
-## 夕凪 (Yūnagi) — Python で描く 90 年代のアルバムジャケット
+## 朝凪 (Asanagi) — Python で描く 90 年代のアルバムジャケット
 
-![夕凪](docs/yunagi.jpg)
+![朝凪](docs/asanagi.jpg)
 
-夕焼けの浜辺の写真を「下絵の参考」にして、**写真も画像生成 AI も使わず**、数式とベクター図形だけで描いた
+朝焼けの浜辺の写真を「下絵の参考」にして、**写真も画像生成 AI も使わず**、数式とベクター図形だけで描いた
 2048 × 2048 のアルバムジャケットです（架空のバンド TETRAPOD の 1996 年作、という設定）。
 
 ### 描きかた
 
 ```sh
 pip install numpy scipy skia-python uharfbuzz fonttools Pillow
-python3 python/make_album_cover.py          # → python/yunagi.png
+python3 python/make_album_cover.py          # → python/asanagi.png
 python3 python/make_album_cover.py --size 1024   # 小さく早く試す
 ```
 
